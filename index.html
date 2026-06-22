@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lotus Coffee | Premium Multi-Page Platform</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    
+    <style>
+        :root {
+            --lotus-dark: #122315;
+            --lotus-clay: #D4A373;
+            --lotus-gold: #E9C46A;
+            --lotus-cream: #FDFBF7;
+            --lotus-white: #FFFFFF;
+            --text-main: #2A3439;
+            --text-muted: #6E7A8A;
+            --shadow-sm: 0 4px 12px rgba(0,0,0,0.03);
+            --shadow-md: 0 16px 40px rgba(18, 35, 21, 0.08);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 30px;
+            
+            /* Barista Terminal Custom Palette */
+            --terminal-bg: #0A140C;
+            --terminal-card: #162A1B;
+            --terminal-border: rgba(212, 163, 115, 0.2);
+            --status-pending: #E9C46A;
+            --status-brewing: #F4A261;
+            --status-ready: #2A9D8F;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cabinet Grotesk', 'Segoe UI', system-ui, sans-serif;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        body {
+            background-color: var(--lotus-cream);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        nav {
+            background: rgba(18, 35, 21, 0.98);
+            backdrop-filter: blur(15px);
+            color: var(--lotus-white);
+            padding: 1.5rem 4rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(212, 163, 115, 0.15);
+        }
+
+        .logo-frame {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+        }
+
+        .logo-graphic {
+            width: 36px;
+            height: 36px;
+            border: 2px solid var(--lotus-clay);
+            border-radius: 50% 0 50% 50%;
+            transform: rotate(-45deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-graphic-inner {
+            width: 14px;
+            height: 14px;
+            background: var(--lotus-gold);
+            border-radius: 50%;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .logo-text span { color: var(--lotus-clay); }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.75);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--lotus-gold);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cart-trigger {
+            background: rgba(214, 163, 115, 0.15);
+            border: 1px solid rgba(212, 163, 115, 0.3);
+            padding: 10px 22px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            color: var(--lotus-white);
+        }
+
+        .cart-trigger:hover {
+            background: var(--lotus-clay);
+            color: var(--lotus-dark);
+        }
+
+        .cart-count {
+            background: var(--lotus-gold);
+            color: var(--lotus-dark);
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 0.75rem;
+            font-weight: 800;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--lotus-white);
+            cursor: pointer;
+        }
+
+        .app-view {
+            display: none;
+        }
+        .app-view.active-view {
+            display: block;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(18, 35, 21, 0.8), rgba(18, 35, 21, 0.5)), url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&q=80&w=1600') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--lotus-white);
+            padding: 0 2rem;
+        }
+
+        .hero h1 { font-size: 4rem; font-weight: 900; margin-bottom: 1rem; }
+        .hero p { font-size: 1.25rem; max-width: 600px; margin-bottom: 2rem; color: var(--lotus-cream); }
+
+        .container {
+            max-width: 1200px;
+            margin: 5rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-header h2 { font-size: 2.8rem; font-weight: 900; color: var(--lotus-dark); }
+        .section-header p { color: var(--text-muted); margin-top: 0.5rem; }
+
+        .btn {
+            background-color: var(--lotus-clay);
+            color: var(--lotus-dark);
+            border: none;
+            padding: 1.1rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 20px rgba(212, 163, 115, 0.25);
+        }
+        .btn:hover { transform: translateY(-3px); background-color: var(--lotus-gold); }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--lotus-dark);
+            color: var(--lotus-dark);
+        }
+        .btn-secondary:hover { background: var(--lotus-dark); color: var(--lotus-white); }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .content-card {
+            background: var(--lotus-white);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+        }
+        .content-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+
+        .card-img { height: 240px; width: 100%; object-fit: cover; }
+        .card-body { padding: 2rem; flex-grow: 1; display: flex; flex-direction: column; }
+        .card-title { font-size: 1.3rem; font-weight: 800; margin-bottom: 0.5rem; display: flex; justify-content: space-between; }
+
+        .story-block {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .story-block img { width: 100%; height: 450px; object-fit: cover; border-radius: var(--radius-md); }
+        .story-block p { font-size: 1.1rem; line-height: 1.8; color: var(--text-muted); margin-bottom: 1.5rem; }
+
+        /* Categorized Menu Styling */
+        .menu-category { margin-bottom: 4rem; }
+        .category-title { font-size: 1.8rem; font-weight: 800; margin-bottom: 2rem; color: var(--lotus-dark); border-left: 4px solid var(--lotus-clay); padding-left: 15px; }
+
+        /* Contact Page Form styling */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+        .contact-info-panel h3 { font-size: 1.8rem; margin-bottom: 1rem; color: var(--lotus-dark); }
+        .contact-info-panel p { margin-bottom: 1.5rem; color: var(--text-muted); line-height: 1.6; }
+        .info-row { display: flex; align-items: center; gap: 15px; margin-bottom: 1rem; font-weight: 600; }
+        .info-row i { color: var(--lotus-clay); font-size: 1.2rem; }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 15px;
+        }
+        .input-group label { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); }
+        .input-group input, .input-group select, .input-group textarea {
+            padding: 12px; border: 1px solid rgba(0,0,0,0.1); border-radius: 8px; font-size: 0.95rem; background: var(--lotus-white);
+        }
+
+        /* Cart & Address Panel Setup */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -500px;
+            width: 500px;
+            height: 100%;
+            background: var(--lotus-white);
+            box-shadow: -15px 0 50px rgba(18, 35, 21, 0.15);
+            z-index: 101;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+        .cart-sidebar.active { right: 0; }
+        .cart-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid rgba(0,0,0,0.06); margin-bottom: 1.5rem; }
+        .cart-items { flex-grow: 1; overflow-y: auto; margin-bottom: 1rem; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; padding-bottom: 1.2rem; border-bottom: 1px solid rgba(0,0,0,0.05); }
+
+        .delivery-form { background: var(--lotus-cream); padding: 1.2rem; border-radius: var(--radius-md); margin-bottom: 1rem; }
+        .delivery-form h4 { margin-bottom: 0.8rem; color: var(--lotus-dark); }
+        .cart-total { font-size: 1.4rem; font-weight: 800; margin-bottom: 1rem; display: flex; justify-content: space-between; }
+
+        .dashboard-view { 
+            display: none; 
+            background: var(--terminal-bg); 
+            border-radius: 20px; 
+            padding: 2.5rem; 
+            box-shadow: 0 25px 70px rgba(0,0,0,0.4);
+            border: 1px solid rgba(212, 163, 115, 0.12);
+            color: #E2E8F0;
+        }
+        .dashboard-view.active { display: block; }
+        
+        .terminal-header-strip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--terminal-border);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .terminal-title h2 { color: var(--lotus-gold); font-size: 2rem; font-weight: 800; display: flex; align-items: center; gap: 12px; }
+        .terminal-title p { color: #8A9A86; font-size: 0.95rem; margin-top: 4px; }
+        
+        .live-pulse {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(42, 157, 143, 0.15);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--status-ready);
+            border: 1px solid rgba(42, 157, 143, 0.3);
+        }
+        .pulse-dot { width: 8px; height: 8px; background: var(--status-ready); border-radius: 50%; animation: blink 1.5s infinite; }
+
+        .analytics-strip { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); 
+            gap: 1.5rem; 
+            margin-bottom: 2.5rem; 
+        }
+        .metric-card { 
+            background: var(--terminal-card); 
+            padding: 1.5rem; 
+            border-radius: var(--radius-md); 
+            border: 1px solid var(--terminal-border);
+            border-left: 5px solid var(--lotus-gold); 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .metric-card h4 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: #8A9A86; }
+        .metric-card p { font-size: 1.8rem; font-weight: 900; color: var(--lotus-white); margin-top: 4px; }
+        .metric-icon { font-size: 1.7rem; color: rgba(255,255,255,0.15); }
+
+        .order-card { 
+            background: var(--terminal-card); 
+            border-radius: var(--radius-md); 
+            padding: 1.8rem; 
+            margin-bottom: 1.5rem; 
+            display: flex; 
+            flex-direction: column;
+            border: 1px solid rgba(255,255,255,0.04);
+            position: relative;
+            overflow: hidden;
+        }
+        .order-card:hover { border-color: rgba(212, 163, 115, 0.3); }
+        .order-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+        .order-meta-info h3 { font-size: 1.2rem; font-weight: 800; display: flex; align-items: center; gap: 10px; color: var(--lotus-white); }
+        .order-timestamp { font-size: 0.8rem; color: #8A9A86; margin-top: 2px; }
+        
+        .order-badge {
+            font-size: 0.75rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .badge-pending { background: rgba(233, 196, 106, 0.15); color: var(--status-pending); border: 1px solid rgba(233, 196, 106, 0.3); }
+        .badge-brewing { background: rgba(244, 162, 97, 0.15); color: var(--status-brewing); border: 1px solid rgba(244, 162, 97, 0.3); }
+        .badge-dispatched { background: rgba(42, 157, 143, 0.15); color: var(--status-ready); border: 1px solid rgba(42, 157, 143, 0.3); }
+
+        .order-items-summary { font-size: 1.05rem; line-height: 1.5; color: #E2E8F0; padding: 0.5rem 0 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .order-items-summary strong { color: var(--lotus-gold); }
+
+        .customer-meta { 
+            margin-top: 1rem; 
+            padding: 12px 16px; 
+            background: rgba(0, 0, 0, 0.2); 
+            border-radius: var(--radius-sm); 
+            font-size: 0.9rem; 
+            line-height: 1.6;
+            color: #A0AEC0;
+            border-left: 3px solid var(--lotus-clay);
+        }
+        
+        .terminal-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.2rem;
+            gap: 10px;
+        }
+        .terminal-price { font-size: 1.3rem; font-weight: 800; color: var(--lotus-gold); }
+        .btn-terminal-action {
+            background: var(--lotus-clay);
+            color: var(--lotus-dark);
+            border: none;
+            padding: 8px 20px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-terminal-action:hover { background: var(--lotus-gold); }
+        .btn-terminal-action.complete { background: #2A9D8F; color: white; }
+        .btn-terminal-action.complete:hover { background: #35B0A1; }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+        footer { 
+            background: var(--lotus-dark); 
+            color: rgba(255,255,255,0.6); 
+            padding: 5rem 2rem 4rem; 
+            text-align: center; 
+            border-top: 1px solid rgba(212, 163, 115, 0.2); 
+            position: relative;
+        }
+        
+        .footer-content {
+            max-width: 700px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo-text {
+            font-size: 2.1rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--lotus-white);
+        }
+        .footer-logo-text span {
+            color: var(--lotus-clay);
+        }
+
+        .footer-tagline {
+            font-size: 0.95rem;
+            color: #8A9A86;
+            max-width: 400px;
+            line-height: 1.6;
+        }
+
+        /* Centered High Fidelity Social Icons Block */
+        .footer-socials-strip {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            margin: 0.5rem 0;
+        }
+
+        .social-icon-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(214, 163, 115, 0.08);
+            border: 1px solid rgba(212, 163, 115, 0.2);
+            color: var(--lotus-clay);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            text-decoration: none;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .social-icon-btn:hover {
+            background: var(--lotus-gold);
+            color: var(--lotus-dark);
+            border-color: var(--lotus-gold);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(233, 196, 106, 0.35);
+        }
+
+        .footer-nav-shortcuts {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-nav-shortcuts a {
+            color: rgba(255, 255, 255, 0.55);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-nav-shortcuts a:hover {
+            color: var(--lotus-gold);
+        }
+
+        .footer-divider-line {
+            width: 60px;
+            height: 1.5px;
+            background: rgba(212, 163, 115, 0.3);
+            margin: 0.5rem auto;
+        }
+
+        .footer-copyright {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 0.5px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 968px) {
+            nav { padding: 1.5rem 2rem; }
+            .menu-toggle { display: block; }
+            .nav-links {
+                position: absolute; top: 100%; left: 0; width: 100%; background: var(--lotus-dark);
+                flex-direction: column; gap: 0; max-height: 0; overflow: hidden;
+                border-bottom: 1px solid rgba(212, 163, 115, 0.15);
+            }
+            .nav-links.mobile-active { max-height: 400px; padding: 1rem 0; }
+            .nav-links li { width: 100%; text-align: center; }
+            .nav-links a { display: block; padding: 15px 0; }
+            
+            .story-block, .contact-layout { grid-template-columns: 1fr; gap: 2rem; }
+            .story-block img { height: 300px; }
+            .hero h1 { font-size: 2.8rem; }
+            .cart-sidebar { width: 100%; right: -100%; }
+            .footer-nav-shortcuts { gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo-frame" onclick="switchView('home')">
+            <div class="logo-graphic"><div class="logo-graphic-inner"></div></div>
+            <div class="logo-text">Lotus<span>.</span></div>
+        </div>
+        <div class="nav-container">
+            <ul class="nav-links" id="menuLinks">
+                <li><a id="nav-home" class="active" onclick="switchView('home')">Home</a></li>
+                <li><a id="nav-about" onclick="switchView('about')">About Us</a></li>
+                <li><a id="nav-menu" onclick="switchView('menu')">Menu</a></li>
+                <li><a id="nav-shop" onclick="switchView('shop')">Shop Delivery</a></li>
+                <li><a id="nav-blog" onclick="switchView('blog')">Blog</a></li>
+                <li><a id="nav-contact" onclick="switchView('contact')">Contact</a></li>
+                <li><a id="nav-staff" onclick="switchView('staff')" style="color: var(--lotus-gold); font-weight: 700;">Barista Terminal</a></li>
+            </ul>
+        </div>
+        <div class="nav-actions">
+            <div class="cart-trigger" onclick="toggleCart()">
+                <i class="fa-solid fa-basket-shopping"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </div>
+            <i class="fa-solid fa-bars menu-toggle" onclick="toggleMobileMenu()"></i>
+        </div>
+    </nav>
+
+    <div id="view-home" class="app-view active-view">
+        <div class="hero">
+            <h1>Serenity in Every Brew</h1>
+            <p>Sourcing exceptional single-origin lots directly from Yirgacheffe and Sidamo to elevate daily coffee rituals across Addis Ababa.</p>
+            <button class="btn" onclick="switchView('shop')">Order Live Delivery</button>
+        </div>
+        <div class="container">
+            <div class="section-header">
+                <h2>The Art of Ethiopian Coffee</h2>
+                <p>Honoring centuries of traditional ritual with state-of-the-art modern extraction techniques.</p>
+            </div>
+            <div class="card-grid">
+                <div class="content-card">
+                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=80&w=600" class="card-img" alt="Gourmet Brew">
+                    <div class="card-body">
+                        <h3>Precision Roasting</h3>
+                        <p style="color: var(--text-muted); margin-top:0.5rem; line-height:1.6;">Our copper drum roasters are individually adjusted daily to enhance the native floral notes within heritage coffee varieties.</p>
+                    </div>
+                </div>
+                <div class="content-card">
+                    <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=600" class="card-img" alt="Coffee Ritual">
+                    <div class="card-body">
+                        <h3>Curated Experience</h3>
+                        <p style="color: var(--text-muted); margin-top:0.5rem; line-height:1.6;">We balance the depth of the traditional ceremony with a clean, contemporary design space tailored for community growth.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-about" class="app-view">
+        <div class="hero" style="background-image: linear-gradient(rgba(18, 35, 21, 0.8), rgba(18, 35, 21, 0.5)), url('https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&q=80&w=1600')">
+            <h1>Our Legacy & Vision</h1>
+            <p>Tracing architectural flavor lines back to the authentic global origin of coffee.</p>
+        </div>
+        <div class="container">
+            <div class="story-block">
+                <div class="story-text">
+                    <h2>Rooted in Heritage</h2>
+                    <p>Lotus Roasters was founded to protect and feature the true complexity of premium Ethiopian single-origin coffees. We secure washing station direct trade relationships with generation-family farms across major high-altitude regions.</p>
+                    <p>By removing supply chain middlemen, we ensure sustainable compensation directly reaches local farmers while delivering pristine quality to our retail guests.</p>
+                </div>
+                <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&q=80&w=600" alt="Farm story">
+            </div>
+        </div>
+    </div>
+
+    <div id="view-menu" class="app-view">
+        <div class="container">
+            <div class="section-header">
+                <h2>The Roastery Espresso Bar Menu</h2>
+                <p>Meticulously calculated flavor targets prepared fresh by champion baristas.</p>
+            </div>
+            
+            <div class="menu-category">
+                <h3 class="category-title">Single-Origin Hand Brews</h3>
+                <div class="card-grid">
+                    <div class="content-card"><div class="card-body"><div class="card-title"><span>Yirgacheffe V60</span><span>180 ETB</span></div><p style="color:var(--text-muted);">Crisp notes of sweet jasmine, elegant black tea, and honey clarity.</p></div></div>
+                    <div class="content-card"><div class="card-body"><div class="card-title"><span>Guji Natural Pour-Over</span><span>190 ETB</span></div><p style="color:var(--text-muted);">A complex profile balancing sweet blueberry, dark cocoa, and creamy stone fruit.</p></div></div>
+                </div>
+            </div>
+
+            <div class="menu-category">
+                <h3 class="category-title">Traditional Extractions</h3>
+                <div class="card-grid">
+                    <div class="content-card"><div class="card-body"><div class="card-title"><span>House Haro Macchiato</span><span>120 ETB</span></div><p style="color:var(--text-muted);">Intense double ristretto shot topped clean with dense, velvet microfoam.</p></div></div>
+                    <div class="content-card"><div class="card-body"><div class="card-title"><span>Lotus Cortado</span><span>135 ETB</span></div><p style="color:var(--text-muted);">Perfect 1:1 balance of micro-foamed organic milk paired with bright espresso extraction.</p></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-shop" class="app-view">
+        <div class="container">
+            <div class="section-header">
+                <h2>Instant Roastery Dispatch Market</h2>
+                <p>Select your items below, complete your neighborhood address parameters, and track your driver.</p>
+            </div>
+            <div class="menu-grid" id="market-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem;"></div>
+        </div>
+    </div>
+
+    <div id="view-blog" class="app-view">
+        <div class="container">
+            <div class="section-header">
+                <h2>The Journal Columns</h2>
+                <p>Brewing updates, processing logs, and extraction math from our roastery core team.</p>
+            </div>
+            <div class="card-grid">
+                <div class="content-card">
+                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=80&w=600" class="card-img" alt="Blog 1">
+                    <div class="card-body">
+                        <small style="color:var(--lotus-clay); font-weight:700;">JUNE 2026</small>
+                        <h3 style="margin: 0.5rem 0;">Demystifying Water Extraction Math</h3>
+                        <p style="color:var(--text-muted); line-height:1.6;">How total dissolved solids and water composition shape the overall sweetness of high-altitude coffees.</p>
+                    </div>
+                </div>
+                <div class="content-card">
+                    <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&q=80&w=600" class="card-img" alt="Blog 2">
+                    <div class="card-body">
+                        <small style="color:var(--lotus-clay); font-weight:700;">MAY 2026</small>
+                        <h3 style="margin: 0.5rem 0;">The Evolution of Natural Processing</h3>
+                        <p style="color:var(--text-muted); line-height:1.6;">A close examination of anaerobic fermentation techniques implemented at our washing station in Sidamo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-contact" class="app-view">
+        <div class="container">
+            <div class="contact-layout">
+                <div class="contact-info-panel">
+                    <h3>Visit the Flagship Space</h3>
+                    <p>Drop by our main architectural bar for a customized single-origin sensory flight experience.</p>
+                    <div class="info-row"><i class="fa-solid fa-location-dot"></i><span>Bole, Next to Edna Mall, Addis Ababa</span></div>
+                    <div class="info-row"><i class="fa-solid fa-phone"></i><span>+251 911 000 000</span></div>
+                    <div class="info-row"><i class="fa-solid fa-envelope"></i><span>hello@lotusroasters.com</span></div>
+                </div>
+                <div>
+                    <form onsubmit="event.preventDefault(); alert('✨ Message logged securely. Our concierge team will reach out!');" style="background:var(--lotus-white); padding:3rem; border-radius:var(--radius-md); box-shadow:var(--shadow-sm);">
+                        <div class="input-group"><label>Your Full Name</label><input type="text" required></div>
+                        <div class="input-group"><label>Email Address</label><input type="email" required></div>
+                        <div class="input-group"><label>Message Specifics</label><textarea rows="5" required></textarea></div>
+                        <button class="btn" type="submit" style="width:100%;">Send Secure Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div id="view-staff" class="dashboard-view">
+            <div class="terminal-header-strip">
+                <div class="terminal-title">
+                    <h2><i class="fa-solid fa-terminal"></i> Live Command Console</h2>
+                    <p>Barista Extraction Queue & Immediate Fulfillment Systems</p>
+                </div>
+                <div class="live-pulse">
+                    <div class="pulse-dot"></div> FEED ACTIVE
+                </div>
+            </div>
+            
+            <div class="analytics-strip">
+                <div class="metric-card" style="border-left-color: var(--status-pending);">
+                    <div>
+                        <h4>Active Processing Tickets</h4>
+                        <p id="metric-orders-count">0</p>
+                    </div>
+                    <i class="fa-solid fa-mug-hot metric-icon"></i>
+                </div>
+                <div class="metric-card" style="border-left-color: var(--lotus-gold);">
+                    <div>
+                        <h4>Active Queue Gross</h4>
+                        <p id="metric-queue-value">0.00 ETB</p>
+                    </div>
+                    <i class="fa-solid fa-wallet metric-icon"></i>
+                </div>
+            </div>
+            
+            <div id="live-orders-list">
+                <!-- Live order streams load automatically here -->
+            </div>
+        </div>
+    </div>
+
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header"><h3>Your Order Tray</h3><span style="font-size:2rem; cursor:pointer;" onclick="toggleCart()">&times;</span></div>
+        <div class="cart-items" id="cart-items-container"></div>
+        <div class="delivery-form">
+            <h4>Delivery Location Details</h4>
+            <div class="input-group">
+                <label>Sub-City Hub Area</label>
+                <select id="cust-subcity">
+                    <option value="Bole">Bole (Edna Mall / Atlas)</option>
+                    <option value="Kirkos">Kirkos (Kazanchis / Olympia)</option>
+                    <option value="Nifas Silk">Nifas Silk (Old Airport / Sarbet)</option>
+                    <option value="Yeka">Yeka (22 / Megenagna)</option>
+                </select>
+            </div>
+            <div class="input-group"><label>Specific Street Address / Dropoff Point</label><input type="text" id="cust-address" placeholder="e.g. Atlas Hotel area, Building X, Room 3"></div>
+            <div class="input-group"><label>Active Phone Number for Driver</label><input type="tel" id="cust-phone" value="09" placeholder="09xxxxxxxx"></div>
+        </div>
+        <div class="cart-total"><span>Total:</span><span id="cart-total-price">0.00 ETB</span></div>
+        <button class="btn" style="width: 100%;" onclick="submitOrder()">Dispatch Delivery Ticket</button>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand" onclick="switchView('home')" style="cursor: pointer;">
+                <div class="footer-logo-text">Lotus<span>.</span></div>
+                <div class="footer-tagline">Artisanal single-origin lots direct from high-altitude washing stations straight to your cup.</div>
+            </div>
+
+            <!-- Centered Social Channels Connect Block -->
+            <div class="footer-socials-strip">
+                <a href="https://instagram.com" target="_blank" class="social-icon-btn" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://tiktok.com" target="_blank" class="social-icon-btn" aria-label="TikTok">
+                    <i class="fa-brands fa-tiktok"></i>
+                </a>
+                <a href="https://twitter.com" target="_blank" class="social-icon-btn" aria-label="Twitter">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+            </div>
+
+            <!-- Centered Shortcut Navigation Panel -->
+            <ul class="footer-nav-shortcuts">
+                <li><a href="javascript:void(0)" onclick="switchView('home')">Home</a></li>
+                <li><a href="javascript:void(0)" onclick="switchView('about')">About Us</a></li>
+                <li><a href="javascript:void(0)" onclick="switchView('menu')">Menu</a></li>
+                <li><a href="javascript:void(0)" onclick="switchView('shop')">Shop Delivery</a></li>
+                <li><a href="javascript:void(0)" onclick="switchView('blog')">Blog</a></li>
+                <li><a href="javascript:void(0)" onclick="switchView('contact')">Contact</a></li>
+            </ul>
+
+            <div class="footer-divider-line"></div>
+
+            <div class="footer-copyright">
+                &copy; 2026 Lotus Coffee Roasters. Addis Ababa, Ethiopia.<br>
+                High-Fidelity Roastery Logistics System. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const shopItems = [
+            { id: 1, name: "Yirgacheffe Pour-Over", price: 180.00, desc: "Brilliant hand-brewed clarity showcasing sweet jasmine and crisp citrus notes.", img: "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=600" },
+            { id: 2, name: "Traditional Haro Macchiato", price: 120.00, desc: "Intense double short extraction shot profile layered under sharp, dense milk foam.", img: "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&q=80&w=600" },
+            { id: 3, name: "Sidamo Strawberry Matcha", price: 210.00, desc: "Ceremonial Japanese green tea whisked carefully and layered over organic strawberry reduction.", img: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&q=80&w=600" }
+        ];
+
+        let cart = [];
+        
+        // Pre-populated live mock orders so the Barista view is immediately active
+        let orders = [
+            {
+                id: 412,
+                time: "09:42 AM",
+                items: [{ name: "Yirgacheffe Pour-Over", price: 180.00, quantity: 2 }],
+                total: "360.00",
+                status: "pending",
+                customer: { subcity: "Bole", address: "Near Edna Mall, Moenco building, 3rd Floor", phone: "0944365357" }
+            },
+            {
+                id: 415,
+                time: "09:48 AM",
+                items: [
+                    { name: "Traditional Haro Macchiato", price: 120.00, quantity: 1 },
+                    { name: "Sidamo Strawberry Matcha", price: 210.00, quantity: 1 }
+                ],
+                total: "330.00",
+                status: "brewing",
+                customer: { subcity: "Kirkos", address: "Kazanchis, Supermarket turnoff", phone: "0911554422" }
+            }
+        ];
+
+        function renderMarket() {
+            const grid = document.getElementById('market-grid');
+            grid.innerHTML = shopItems.map(item => `
+                <div class="content-card">
+                    <img src="${item.img}" alt="${item.name}" class="card-img">
+                    <div class="card-body">
+                        <div class="card-title"><span>${item.name}</span><span style="color:var(--lotus-clay);">${item.price} ETB</span></div>
+                        <p style="color:var(--text-muted); font-size:0.95rem; margin-bottom:1.5rem; line-height:1.6;">${item.desc}</p>
+                        <button class="btn btn-secondary" style="margin-top:auto;" onclick="addToCart(${item.id})">Add to Tray</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function switchView(targetViewId) {
+            document.querySelectorAll('.app-view').forEach(view => view.classList.remove('active-view'));
+            document.getElementById('view-staff').classList.remove('active');
+            document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+            
+            const selectedView = document.getElementById(`view-${targetViewId}`);
+            if (selectedView) { selectedView.classList.add('active-view'); } else if (targetViewId === 'staff') { document.getElementById('view-staff').classList.add('active'); }
+            
+            const activeNav = document.getElementById(`nav-${targetViewId}`);
+            if (activeNav) activeNav.classList.add('active');
+            
+            document.getElementById('menuLinks').classList.remove('mobile-active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() { document.getElementById('menuLinks').classList.toggle('mobile-active'); }
+        function toggleCart() { document.getElementById('cart-sidebar').classList.toggle('active'); }
+
+        function addToCart(id) {
+            const item = shopItems.find(p => p.id === id);
+            const exist = cart.find(c => c.id === id);
+            if (exist) { exist.quantity += 1; } else { cart.push({ ...item, quantity: 1 }); }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const countBadge = document.getElementById('cart-count');
+            const totalText = document.getElementById('cart-total-price');
+            let count = 0; let total = 0;
+            
+            if(cart.length === 0) {
+                container.innerHTML = `<p style="color: var(--text-muted); text-align:center; padding: 2rem 0;">Tray empty.</p>`;
+            } else {
+                container.innerHTML = cart.map(item => {
+                    count += item.quantity; total += item.price * item.quantity;
+                    return `<div class="cart-item"><div><h4>${item.name}</h4><small>${item.price} ETB x ${item.quantity}</small></div><span style="font-weight:800;">${item.price * item.quantity} ETB</span></div>`;
+                }).join('');
+            }
+            countBadge.innerText = count; totalText.innerText = `${total.toFixed(2)} ETB`;
+        }
+
+        function submitOrder() {
+            if(cart.length === 0) return alert("Select an item first!");
+            const subcity = document.getElementById('cust-subcity').value;
+            const address = document.getElementById('cust-address').value;
+            const phone = document.getElementById('cust-phone').value;
+
+            if(!address || phone.length < 10) return alert("Please fill out full delivery parameters and a valid mobile configuration.");
+
+            const newOrder = {
+                id: Math.floor(Math.random() * 900) + 100,
+                time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
+                items: [...cart],
+                total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0).toFixed(2),
+                status: 'pending',
+                customer: { subcity, address, phone }
+            };
+
+            orders.push(newOrder); cart = []; updateCartUI(); toggleCart(); renderDashboard();
+            document.getElementById('cust-address').value = ''; document.getElementById('cust-phone').value = '09';
+            alert(`✨ Dispatched! Driver tracking route actively assigned. Expect a confirmation ping at ${phone}.`);
+        }
+
+        function advanceOrderStatus(idx) {
+            const order = orders[idx];
+            if (order.status === 'pending') {
+                order.status = 'brewing';
+            } else if (order.status === 'brewing') {
+                order.status = 'dispatched';
+            } else {
+                orders.splice(idx, 1);
+            }
+            renderDashboard();
+        }
+
+        function renderDashboard() {
+            const list = document.getElementById('live-orders-list');
+            const metricsCount = document.getElementById('metric-orders-count');
+            const metricsValue = document.getElementById('metric-queue-value');
+            metricsCount.innerText = orders.length;
+            metricsValue.innerText = `${orders.reduce((sum, o) => sum + parseFloat(o.total), 0).toFixed(2)} ETB`;
+
+            if(orders.length === 0) {
+                list.innerHTML = `<p style="text-align: center; color: #8A9A86; padding: 4rem 0;"><i class="fa-solid fa-circle-check" style="display:block; font-size:2rem; margin-bottom:10px; color:var(--status-ready);"></i>All delivery slots fully fulfilled.</p>`;
+                return;
+            }
+            list.innerHTML = orders.map((order, idx) => {
+                let badgeClass = 'badge-pending';
+                let actionText = '<i class="fa-solid fa-fire-burner"></i> Start Brewing';
+                if(order.status === 'brewing') {
+                    badgeClass = 'badge-brewing';
+                    actionText = '<i class="fa-solid fa-truck-motorcycle"></i> Hand to Driver';
+                } else if(order.status === 'dispatched') {
+                    badgeClass = 'badge-dispatched';
+                    actionText = '<i class="fa-solid fa-check"></i> Complete Ticket';
+                }
+
+                return `
+                    <div class="order-card">
+                        <div class="order-top">
+                            <div class="order-meta-info">
+                                <h3>Order #${order.id}</h3>
+                                <div class="order-timestamp"><i class="fa-regular fa-clock"></i> Logged at ${order.time}</div>
+                            </div>
+                            <span class="order-badge ${badgeClass}">${order.status}</span>
+                        </div>
+                        <div class="order-items-summary">
+                            ${order.items.map(i => `${i.quantity}x <strong>${i.name}</strong>`).join(', ')}
+                        </div>
+                        <div class="customer-meta">
+                            <i class="fa-solid fa-location-arrow"></i> Hub: <strong>${order.customer.subcity}</strong> — ${order.customer.address}<br>
+                            <i class="fa-solid fa-phone-flip"></i> Driver Contact: ${order.customer.phone}
+                        </div>
+                        <div class="terminal-actions">
+                            <div class="terminal-price">${order.total} ETB</div>
+                            <button class="btn-terminal-action ${order.status === 'dispatched' ? 'complete' : ''}" onclick="advanceOrderStatus(${idx})">
+                                ${actionText}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Initialize execution routines
+        renderMarket();
+        updateCartUI();
+        renderDashboard(); 
+    </script>
+</body>
+</html>
